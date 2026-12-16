@@ -302,3 +302,8 @@ mypy --cache-dir .venv/mypy-uci-cache passed. scripts/run_notebook.py executed t
 default example with seeds 0 and 1 in a fresh temporary directory. Refreshed inline
 outputs with local paths abbreviated. No kernel or GUI check in this pass.
 Historical results remain unchanged and lack DB. No formal experiments ran.
+
+All eight notebook sessions completed via scripts/run_notebook.py. The
+[384-row smoke report](verification/metrics_smoke_20261216.md) uses direct
+run_experiment reruns for the three built-in datasets to preserve exact hashes.
+Eleven single-cluster outcomes have undefined Silhouette and DB. No failed runs.
