@@ -19,6 +19,11 @@ kết luận. Hai seed không đủ cho xác nhận thống kê. K-Means dùng c
 10 restarts theo config. Silhouette dùng toàn bộ dữ liệu; chi phí có thể lớn với CSV lớn.
 Xem ngân sách in trước ô chạy và tăng quy mô có chủ ý. Không dùng seed formal để debug.
 
+Trong bảng và biểu đồ BA/K-Means, Silhouette càng cao càng tốt và Davies–Bouldin
+(`davies_bouldin`) càng thấp càng tốt. Cả hai dùng nhãn dự đoán, không cần nhãn thật.
+Chỉ đọc hai chỉ số khi có từ 2 đến N−1 cụm có mẫu. Kiểm tra thêm số cụm rỗng.
+Xem từng seed trong `runs.csv` và thống kê từng cấu hình trong `summary.csv`.
+
 Mỗi lần chạy tạo `results/notebook_<UTC>_<random-id>/`, không ghi đè phiên trước.
 Trong đó có notebook_settings.json, notebook_evidence.json, ofat/ và grid/ với
 manifest/raw JSONL/CSV/summary/comparisons; PNG nằm trong figures/ của phiên/design.

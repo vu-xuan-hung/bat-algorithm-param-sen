@@ -13,7 +13,7 @@ Runs do not save final centroids or labels, so independent reconstruction requir
 
 Identification: experiment_id, run_id, dataset, algorithm, condition_id, design, sweep,
 seed, config, preprocessing, data_sha256, software_version, git_commit, timestamp_utc.
-Completed metric fields: status, error, sse, silhouette, ari_external, n_empty_clusters,
+Completed metric fields: status, error, sse, silhouette, davies_bouldin, ari_external, n_empty_clusters,
 runtime_seconds, n_evaluations, n_iterations, stop_reason, evaluations_to_plateau,
 n_local_candidates, n_accepted, n_accepted_local, n_accepted_global,
 n_clipped_coordinates, max_abs_velocity_final, n_lloyd_iterations, history.
@@ -33,6 +33,12 @@ SSE is total squared nearest-centroid distance; lower is better within one fixed
 representation and K. It is not a ground-truth label score. Silhouette uses Euclidean
 sample distances; larger is generally better, but it is secondary and null when fewer
 than 2 or at least N distinct labels occur. Empty centroids do not invalidate SSE.
+Davies–Bouldin (DB) uses the same processed samples and occupied labels as Silhouette
+and is null under the same label-count limits. Lower values are preferable. For each
+cluster, scikit-learn takes the largest ratio of two clusters' summed mean radii to
+their mean-to-mean distance, then averages across clusters. The means come from the
+assigned samples. Legacy records lack DB. Summaries omit metrics with no available
+values and count missing values in mixed groups under `n_undefined`.
 ARI evaluates agreement with external labels only. Never optimize these labels.
 Best-so-far SSE is monotone; flat traces indicate no accepted improvement within this
 budget, not optimality. Plateau is the first recorded evaluation count reaching final SSE

@@ -290,3 +290,15 @@ Windows Python 3.14.7 verification from the project root:
 The full notebook was exercised on Rice. Dry Bean, HTRU2 and Letter Recognition were
 exercised through the CLI smoke checks. Larger notebook sweeps repeat the full-data
 silhouette calculation, with approximately quadratic cost in rows per run.
+
+## 2026-12-16 — Partition evaluation
+
+Added Davies–Bouldin alongside Silhouette. The regression initially raised KeyError
+for davies_bouldin after retrying outside the sandbox due to pytest temp setup.
+Using .venv/Scripts on Windows with Python 3.14.7, python -m pytest -q --tb=short
+passed 373 tests and the separate -m integration run passed 8 (365 deselected).
+ruff check src tests scripts, ruff format --check src tests scripts and
+mypy --cache-dir .venv/mypy-uci-cache passed. scripts/run_notebook.py executed the
+default example with seeds 0 and 1 in a fresh temporary directory. Refreshed inline
+outputs with local paths abbreviated. No kernel or GUI check in this pass.
+Historical results remain unchanged and lack DB. No formal experiments ran.

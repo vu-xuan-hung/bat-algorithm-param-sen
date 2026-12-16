@@ -33,6 +33,7 @@ RUNS_JSONL_NAME = "runs.jsonl"
 SUMMARY_METRICS = (
     "sse",
     "silhouette",
+    "davies_bouldin",
     "ari_external",
     "runtime_seconds",
     "n_evaluations",

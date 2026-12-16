@@ -202,6 +202,8 @@ def test_outputs_contain_every_required_field(tmp_path: Path) -> None:
     assert km["n_lloyd_iterations"] >= 2
     assert km["history"] is None
     assert km["n_evaluations"] is None
+    for record in (ba, km):
+        assert record["davies_bouldin"] >= 0
 
 
 def test_manifest_records_spec_environment_and_provenance(tmp_path: Path) -> None:
@@ -226,6 +228,13 @@ def test_tables_are_written_and_consistent(tmp_path: Path) -> None:
     assert {"config_A0", "config_f_max", "sse", "seed"} <= set(runs.columns)
 
     summary = pd.read_csv(directory / "summary.csv")
+    for algorithm in ("ba", "kmeans"):
+        condition = "reference" if algorithm == "ba" else "kmeans"
+        for metric in ("silhouette", "davies_bouldin"):
+            selected = summary[(summary.condition_id == condition) & (summary.metric == metric)]
+            assert selected.iloc[0]["mean"] == pytest.approx(
+                runs.loc[runs.condition_id == condition, metric].mean()
+            )
     row = summary[(summary.condition_id == "reference") & (summary.metric == "sse")].iloc[0]
     values = runs[(runs.condition_id == "reference")].sse
     assert row.n == 3

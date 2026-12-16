@@ -24,6 +24,7 @@ from ba_clustering.config import BAConfig
 from ba_clustering.datasets import Dataset, load_dataset
 from ba_clustering.metrics import (
     adjusted_rand_or_none,
+    davies_bouldin_or_none,
     evaluations_to_plateau,
     silhouette_or_none,
 )
@@ -324,6 +325,7 @@ def run_ba_once(prepared: PreparedDataset, config: BAConfig) -> dict[str, Any]:
         "error": None,
         "sse": model.best_fitness_,
         "silhouette": silhouette_or_none(prepared.X, model.labels_),
+        "davies_bouldin": davies_bouldin_or_none(prepared.X, model.labels_),
         "ari_external": adjusted_rand_or_none(prepared.dataset.labels_external, model.labels_),
         "n_empty_clusters": model.n_empty_clusters_,
         "runtime_seconds": model.runtime_seconds_,
@@ -352,6 +354,7 @@ def run_kmeans_once(prepared: PreparedDataset, config: KMeansConfig) -> dict[str
         "error": None,
         "sse": result.sse,
         "silhouette": silhouette_or_none(prepared.X, result.labels),
+        "davies_bouldin": davies_bouldin_or_none(prepared.X, result.labels),
         "ari_external": adjusted_rand_or_none(prepared.dataset.labels_external, result.labels),
         "n_empty_clusters": count_empty_clusters(result.labels, config.n_clusters),
         "runtime_seconds": result.runtime_seconds,

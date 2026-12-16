@@ -53,3 +53,8 @@ identify historical code by a commit. No Git commit was created.
   prior notebook outputs and research results. VS Code GUI was not exercised.
 - Updated current documentation and prepared a formal protocol proposal, not frozen or
   executed. No BA/source/test/config/legacy-lock change or formal seed consumption.
+
+## 2026-12-16
+
+- Added Davies–Bouldin to BA and K-Means CLI results, run exports and summaries.
+  The notebook now plots Silhouette and DB and reports their means alongside SSE.

@@ -23,6 +23,7 @@ from ba_clustering.datasets import (
 from ba_clustering.fitness import compute_sse
 from ba_clustering.metrics import (
     adjusted_rand_or_none,
+    davies_bouldin_or_none,
     evaluations_to_plateau,
     holm_adjust,
     paired_comparison,
@@ -365,6 +366,14 @@ def test_kmeans_rejects_bad_settings(toy_X: FloatArray) -> None:
 
 
 # --- Metrics ---------------------------------------------------------------------
+
+
+def test_davies_bouldin_uses_occupied_clusters(toy_X: FloatArray) -> None:
+    labels = np.array([0, 0, 2, 2], dtype=np.intp)
+    # Each cluster has mean radius 0.5, and their means are 7 units apart.
+    assert davies_bouldin_or_none(toy_X, labels) == pytest.approx(1 / 7)
+    assert davies_bouldin_or_none(toy_X, np.zeros(4, dtype=np.intp)) is None
+    assert davies_bouldin_or_none(toy_X, np.arange(4, dtype=np.intp)) is None
 
 
 def test_silhouette_is_none_when_undefined(toy_X: FloatArray) -> None:

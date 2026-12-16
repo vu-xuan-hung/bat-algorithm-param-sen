@@ -423,3 +423,10 @@ the protocol is reviewed and frozen.
 
 **Reason.** These benchmarks increase data size, feature count or K and cover class
 imbalance while using the same preprocessing, optimizer and evaluation pipeline.
+
+## ADR-017: Evaluate final partitions with Davies–Bouldin alongside Silhouette
+
+Use scikit-learn on the same processed features and predicted labels for both
+algorithms. This measures compactness relative to separation without external labels.
+Keep SSE as the only objective and the basis of paired comparisons. Leave historical
+records unchanged because their aggregate scores cannot reconstruct the partitions.

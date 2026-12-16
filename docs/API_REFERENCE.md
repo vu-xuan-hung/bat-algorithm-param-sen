@@ -865,6 +865,13 @@ applied here. It runs only on acceptance, with ``t >= 1``.
 
 Evaluation metrics and statistics. None of these is an optimisation objective.
 
+### davies_bouldin_or_none
+
+`davies_bouldin_or_none(X: FloatArray, labels: NDArray[np.intp]) -> float | None`
+
+Returns the scikit-learn Davies–Bouldin score on processed features and predicted
+labels, or None unless the number of occupied clusters is between 2 and N−1.
+
 ### silhouette_or_none
 
 ```python

@@ -8,7 +8,7 @@ from dataclasses import dataclass
 import numpy as np
 from numpy.typing import ArrayLike, NDArray
 from scipy import stats
-from sklearn.metrics import adjusted_rand_score, silhouette_score
+from sklearn.metrics import adjusted_rand_score, davies_bouldin_score, silhouette_score
 
 from ba_clustering.validation import DataValidationError, FloatArray
 
@@ -23,6 +23,13 @@ def silhouette_or_none(X: FloatArray, labels: NDArray[np.intp]) -> float | None:
     if not 2 <= n_labels <= X.shape[0] - 1:
         return None
     return float(silhouette_score(X, labels, metric="euclidean"))
+
+
+def davies_bouldin_or_none(X: FloatArray, labels: NDArray[np.intp]) -> float | None:
+    """Score occupied clusters using their sample means. Lower is better."""
+    if not 2 <= np.unique(labels).size < X.shape[0]:
+        return None
+    return float(davies_bouldin_score(X, labels))
 
 
 def adjusted_rand_or_none(
